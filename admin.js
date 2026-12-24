@@ -10,10 +10,11 @@
     const {data:{user}} = await client.auth.getUser();
     if (!user) { $("login-box").hidden = false; $("dashboard").hidden = true; return; }
     const {data:admin,error} = await client.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
-    if (error || !admin) { await client.auth.signOut(); $("login-message").textContent = "Esta conta não está autorizada como administradora."; return; }
-    $("login-box").hidden = true; $("dashboard").hidden = false;
-    await Promise.all([loadProfiles(),loadMedia(),loadSettings()]);
-  }
+    if (error || !admin) {
+  $("login-message").textContent =
+    "Erro de autorização: " + (error?.message || "Cadastro de administrador não encontrado.");
+  return;
+}
   $("login-form").addEventListener("submit", async e => {
     e.preventDefault(); $("login-message").textContent = "Entrando...";
     const {error} = await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
