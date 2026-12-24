@@ -7,10 +7,37 @@
   const msg = (text, error=false) => { $("admin-message").textContent = text; $("admin-message").style.color = error ? "#ff9baf" : "#83c6ff"; };
   if (!client) { $("login-message").textContent = "Configure a Publishable Key no arquivo config.js antes de entrar."; return; }
   async function verifyAndShow() {
-    const {data:{user}} = await client.auth.getUser();
-    if (!user) { $("login-box").hidden = false; $("dashboard").hidden = true; return; }
-    const {data:admin,error} = await client.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
-    if (error || !admin) {
+    async function verifyAndShow() {
+  const { data: { user }, error: userError } = await client.auth.getUser();
+
+  if (userError || !user) {
+    $("login-box").hidden = false;
+    $("dashboard").hidden = true;
+    return;
+  }
+
+  const { data: admin, error } = await client
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error || !admin) {
+    $("login-message").textContent =
+      "Erro de autorização: " +
+      (error?.message || "Cadastro de administrador não encontrado.");
+    return;
+  }
+
+  $("login-box").hidden = true;
+  $("dashboard").hidden = false;
+
+  await Promise.all([
+    loadProfiles(),
+    loadMedia(),
+    loadSettings()
+  ]);
+    }
   $("login-message").textContent =
     "Erro de autorização: " + (error?.message || "Cadastro de administrador não encontrado.");
   return;
