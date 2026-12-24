@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a38">
+  <title>Administração — OS GURIS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body class="admin-page">
+  <header class="top"><div class="wrap masthead"><div><div class="logo">OS GURIS<span>★</span></div><div class="tagline">CENTRAL DE CONTROLE</div></div><a class="admin-link" href="index.html">← VOLTAR AO SITE</a></div></header>
+  <main class="wrap admin-wrap">
+    <section id="login-box" class="panel login-box">
+      <p class="eyebrow">ÁREA RESTRITA</p><h1>PAINEL DO ADMIN</h1><p class="muted">Entre com o e-mail e a senha que você cadastrou no Supabase Authentication.</p>
+      <form id="login-form"><label>E-mail<input id="email" type="email" autocomplete="username" required></label><label>Senha<input id="password" type="password" autocomplete="current-password" required></label><button class="button" type="submit">ENTRAR</button></form>
+      <p id="login-message" class="message" aria-live="polite"></p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="section-head"><div><p class="eyebrow">BEM-VINDO DE VOLTA</p><h1>ADMINISTRAÇÃO</h1></div><button id="logout" class="button secondary">SAIR</button></div>
+      <p id="admin-message" class="message" aria-live="polite"></p>
+      <div class="admin-grid">
+        <section class="panel admin-card"><h2>ADICIONAR / EDITAR GURI</h2>
+          <form id="profile-form">
+            <input type="hidden" id="profile-id">
+            <label>Nome<input id="display-name" required maxlength="80" placeholder="Nome do integrante"></label>
+            <label>Apelido<input id="nickname" maxlength="80" placeholder="Apelido"></label>
+            <label>Identificador do perfil<input id="slug" required maxlength="80" placeholder="ex: mad-dog"></label>
+            <label>Descrição<textarea id="bio" rows="3" maxlength="500" placeholder="Um pouco sobre o guri..."></textarea></label>
+            <label>Foto de perfil<input id="avatar" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+            <label class="check"><input id="profile-published" type="checkbox"> Publicar perfil no site</label>
+            <button class="button" type="submit">SALVAR PERFIL</button><button class="button secondary" id="clear-profile" type="button">LIMPAR</button>
+          </form><div id="profiles-admin" class="admin-list"></div>
+        </section>
+        <section class="panel admin-card"><h2>ENVIAR À GALERIA</h2>
+          <form id="media-form">
+            <label>Título<input id="media-title" maxlength="100" placeholder="Título (opcional)"></label>
+            <label>Descrição<textarea id="media-description" rows="2" maxlength="300"></textarea></label>
+            <label>Foto ou vídeo<input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required></label>
+            <label class="check"><input id="media-published" type="checkbox" checked> Publicar na galeria</label>
+            <button class="button" type="submit">ENVIAR ARQUIVO</button>
+          </form><div id="media-admin" class="admin-list"></div>
+          <p class="tiny">Limite por arquivo: 50 MB. Formatos: JPG, PNG, WEBP, GIF, MP4 e WEBM.</p>
+        </section>
+        <section class="panel admin-card"><h2>PERSONALIZAR O SITE</h2>
+          <form id="settings-form">
+            <label>Cor principal<input id="accent" type="color" value="#168bff"></label>
+            <label>Cor de fundo<input id="background-color" type="color" value="#061326"></label>
+            <label>Texto do banner<input id="site-subtitle" maxlength="100" value="A NOSSA ÁREA NA INTERNET • EST. 2026"></label>
+            <button class="button" type="submit">SALVAR VISUAL</button>
+          </form>
+          <p class="tiny">As mudanças de visual serão aplicadas à página pública.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
