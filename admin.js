@@ -43,11 +43,28 @@
   return;
 }
   $("login-form").addEventListener("submit", async e => {
-    e.preventDefault(); $("login-message").textContent = "Entrando...";
-    const {error} = await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-    if(error) {$("login-message").textContent = "Não foi possível entrar. Confira o e-mail e a senha.";return;}
+  e.preventDefault();
+  $("login-message").textContent = "Entrando...";
+
+  try {
+    const { data, error } = await client.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
+
+    if (error) {
+      $("login-message").textContent = "Erro no login: " + error.message;
+      return;
+    }
+
+    $("login-message").textContent = "Login realizado! Verificando administrador...";
+
     await verifyAndShow();
-  });
+
+  } catch (err) {
+    $("login-message").textContent = "Erro inesperado: " + err.message;
+  }
+});
   $("logout").addEventListener("click", async () => { await client.auth.signOut(); location.reload(); });
   async function loadProfiles() {
     const {data,error} = await client.from("profiles").select("*").order("created_at",{ascending:false});
