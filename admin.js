@@ -6,7 +6,7 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const msg = (text, error=false) => { $("admin-message").textContent = text; $("admin-message").style.color = error ? "#ff9baf" : "#83c6ff"; };
   if (!client) { $("login-message").textContent = "Configure a Publishable Key no arquivo config.js antes de entrar."; return; }
-  async function verifyAndShow() {
+  const { data: { user }, error: userError } = await client.auth.getUser();
     async function verifyAndShow() {
   const { data: { user }, error: userError } = await client.auth.getUser();
 
